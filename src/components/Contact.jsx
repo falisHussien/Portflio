@@ -1,26 +1,31 @@
-import React from "react";
+import React, { useRef } from "react";
 import { FaPhone, FaEnvelope, FaGithub } from "react-icons/fa";
 import emailjs from "emailjs-com";
 
 export default function Contact() {
+  const form = useRef();
+
   const sendEmail = (e) => {
     e.preventDefault();
 
     emailjs
       .sendForm(
-        "service_6phptnz",   // Replace with your Service ID
-        "template_615ik8n",  // Replace with your Template ID
-        e.target,
-        "wVoMDnx2cAMsAZYaq"    // Replace with your Public Key
+        "service_6phptnz",     // ✅ Your Service ID
+        "template_th7d1fu",    // ✅ Your Template ID (updated)
+        form.current,
+        "wVoMDnx2cAMsAZYaq"    // ✅ Your Public Key
       )
-      .then(() => {
-        alert("Email sent successfully!");
-        e.target.reset(); // Reset the form
-      })
-      .catch((err) => {
-        console.log(err);
-        alert("Oops! Something went wrong. Please try again.");
-      });
+      .then(
+        (result) => {
+          console.log("✅ Email sent:", result.text);
+          alert("Email sent successfully!");
+          form.current.reset();
+        },
+        (error) => {
+          console.error("❌ Email failed:", error);
+          alert("Email failed. Check console for details.");
+        }
+      );
   };
 
   return (
@@ -66,7 +71,7 @@ export default function Contact() {
         </div>
 
         {/* Email Form */}
-        <form onSubmit={sendEmail} className="flex flex-col gap-4 max-w-xl mx-auto">
+        <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-4 max-w-xl mx-auto">
           <input
             type="text"
             name="name"
